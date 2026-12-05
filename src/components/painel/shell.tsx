@@ -21,6 +21,9 @@ import { PainelCtx } from "./contexto";
 import { Notificacoes } from "./notificacoes";
 import { NovoLead } from "./novo-lead";
 
+/** Demonstração pública (dados fictícios, sem login). */
+const DEMO = process.env.NEXT_PUBLIC_PAINEL_DEMO === "1";
+
 /** Barra de baixo do celular: 4 telas do dia a dia + "Mais" (abre a gaveta). */
 const NAV_CELULAR = ["/", "/leads", "/funil", "/prospeccao"];
 const NAV = [
@@ -176,7 +179,7 @@ export function Shell({
             ))}
           </nav>
           <div className="mt-auto flex flex-col items-center gap-3">
-            {offline && <span className="rounded-full bg-warning/15 px-1.5 text-[10px] font-medium text-warning">offline</span>}
+            {offline && <span className="rounded-full bg-warning/15 px-1.5 text-[10px] font-medium text-warning">{DEMO ? "demo" : "offline"}</span>}
             {menuConta}
           </div>
         </aside>
@@ -193,7 +196,7 @@ export function Shell({
           <Link href="/" onClick={() => setMenuMobile(false)} className="flex items-center gap-2.5 px-1">
             <img src="/logo-simbolo.svg" alt="" className="size-6" />
             <span className="font-[family-name:var(--font-display)] text-sm font-semibold">Painel Stark</span>
-            {offline && <span className="ml-auto rounded-sm bg-warning/15 px-1.5 text-[11px] font-medium text-warning">offline</span>}
+            {offline && <span className="ml-auto rounded-sm bg-warning/15 px-1.5 text-[11px] font-medium text-warning">{DEMO ? "demonstração" : "offline"}</span>}
           </Link>
           {navegacao}
           <div className="mt-auto flex items-center gap-3">
@@ -227,6 +230,11 @@ export function Shell({
             </Button>
           </header>
           <main className="flex-1 pb-16 lg:pb-0">
+            {DEMO && (
+              <p className="mx-4 mt-4 rounded-2xl border border-accent/30 bg-accent-soft px-4 py-2.5 text-sm lg:mx-8">
+                <span className="font-medium">Demonstração do Painel Stark.</span> <span className="text-fg-muted">Os dados são fictícios e nada do que você fizer aqui é salvo.</span>
+              </p>
+            )}
             <AvisoEnvios falhas={falhas} />
             {children}
           </main>

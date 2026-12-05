@@ -1,11 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
+import { OFFLINE, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
 
 const PUBLICAS = ["/login", "/redefinir-senha", "/auth/callback"];
 
 export async function middleware(req: NextRequest) {
-  if (process.env.PAINEL_OFFLINE === "1" && process.env.NODE_ENV !== "production") return NextResponse.next();
+  // Dados fictícios (dev ou demonstração pública): sem login e sem Supabase
+  if (OFFLINE) return NextResponse.next();
 
   let res = NextResponse.next({ request: req });
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
