@@ -14,15 +14,13 @@ import { PAPEIS } from "@/lib/rotulos";
 import type { Notificacao, Perfil } from "@/lib/dados/tipos";
 import { sair } from "@/app/(auth)/acoes";
 import { Atalhos } from "./atalhos";
+import { DEMO } from "@/lib/env";
 import { AvisoEnvios } from "./aviso-envios";
 import type { FalhaEnvio } from "@/lib/dados/consultas";
 import { Busca } from "./busca";
 import { PainelCtx } from "./contexto";
 import { Notificacoes } from "./notificacoes";
 import { NovoLead } from "./novo-lead";
-
-/** Demonstração pública (dados fictícios, sem login). */
-const DEMO = process.env.NEXT_PUBLIC_PAINEL_DEMO === "1";
 
 /** Barra de baixo do celular: 4 telas do dia a dia + "Mais" (abre a gaveta). */
 const NAV_CELULAR = ["/", "/leads", "/funil", "/prospeccao"];

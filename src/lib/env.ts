@@ -3,7 +3,9 @@
  * Serve para mostrar o painel a um cliente sem expor nenhum dado real. Ative SÓ num deploy
  * separado da demonstração; o painel real não tem essa variável e continua exigindo login.
  */
-export const DEMO = process.env.NEXT_PUBLIC_PAINEL_DEMO === "1";
+export const DEMO = process.env.NEXT_PUBLIC_PAINEL_DEMO === "1"
+  // Deploy da branch `demonstracao` na Vercel: o site real publica a partir da main, então nunca entra aqui
+  || process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === "demonstracao";
 
 /**
  * Dados fictícios locais, sem Supabase: no desenvolvimento (PAINEL_OFFLINE=1 com `next dev`)
